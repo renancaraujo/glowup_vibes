@@ -14,7 +14,7 @@ Future<T> cook<T>([FutureOr<T>? somthing]) {
   return Future.value(somthing);
 }
 
-/// Cook something.
+/// Burn it. A future that fails with [error].
 Future<dynamic> derp(Object error, [StackTrace? tmi]) {
   return Future.error(error, tmi);
 }

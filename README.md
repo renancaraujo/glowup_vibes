@@ -60,33 +60,56 @@ Based [Mason Logger][mason_logger]
 
 ### Future APIs:
 
-| With rizz                                               | No Rizz (original)                                  |
-|---------------------------------------------------------|-----------------------------------------------------|
-| `future.letItCook((value) { ... }, ohnoes: () { ... })` | `future.then((value) { ... }, onError: () { ... })` |
-| `future.busted((error) { ... })`                        | `future.catchError((error) { ... })`                |
+| With rizz                                                    | No Rizz (original)                                       |
+|--------------------------------------------------------------|----------------------------------------------------------|
+| `future.letItCook((value) { ... }, ohnoes: (error) { ... })` | `future.then((value) { ... }, onError: (error) { ... })` |
+| `future.busted((error) { ... })`                             | `future.catchError((error) { ... })`                     |
 
 ### String APIs:
 
-| With rizz               | No Rizz (original)              |
-|-------------------------|---------------------------------|
-| `'lets go FAM'.lowkey`  | `lets go fam.toLowerCase()`     |
-| `'lets go FAM'.highkey` | `LETS GO FAM.toUpperCase()`     |
-| `'lets go FAM'.mock`    | `lEts gO Fam` (spOngE bOB case) |
+| With rizz               | No Rizz (original)                |
+|-------------------------|-----------------------------------|
+| `'lets go FAM'.lowkey`  | `'lets go FAM'.toLowerCase()`     |
+| `'lets go FAM'.highkey` | `'lets go FAM'.toUpperCase()`     |
+| `'lets go FAM'.mock`    | `'lEts Go fam'` (spOngE bOB case) |
 
 ### Other APIs:
 
-| With rizz                          | No Rizz (original)                           |
-|------------------------------------|----------------------------------------------|
-| ``` fr(assertion) ```              | ``` assert(assertion); ```                   |
-| ``` cook(value) ```                | ``` Future.value(value) ```                  |
-| ``` derp(error) ```                | ``` Future.error(error) ```                  |
-| ``` holdup([future1, future2]) ``` | ``` Future.wait([future1, future2]) ```      |
-| ``` yeet(exception) ```            | ``` throw exception ```                      |
-| ``` brb(Duration(seconds: 1)) ```  | ``` Future.delayed(Duration(seconds: 1)) ``` |
-| ``` typah(something) ```           | ``` Type typah<T>(T wat) => T ```            |
-| ``` keepAtIt(condition) ```           | ``` Future.doWhile(condition) ```            |
-| ``` getItDone([future1, future2]) ``` | ``` Future.any([future1, future2]) ```            |
+| With rizz                       | No Rizz (original)                     |
+|---------------------------------|----------------------------------------|
+| `fr(assertion)`                 | `assert(assertion)`                    |
+| `cook(value)`                   | `Future.value(value)`                  |
+| `derp(error)`                   | `Future.error(error)`                  |
+| `holdup([future1, future2])`    | `Future.wait([future1, future2])`      |
+| `getItDone([future1, future2])` | `Future.any([future1, future2])`       |
+| `keepAtIt(condition)`           | `Future.doWhile(condition)`            |
+| `yeet(exception)`               | `throw exception`                      |
+| `brb(Duration(seconds: 1))`     | `Future.delayed(Duration(seconds: 1))` |
+| `typah(something)`              | The static type of `something`         |
+| `something.dis`                 | `something`                            |
 
+### Typedefs:
+
+| With rizz | No Rizz (original) |
+|-----------|--------------------|
+| `NSFW`    | `Never`            |
+| `L`       | `Error`            |
+| `Swag`    | `LogStyle`         |
+
+### Overrides:
+
+Use `RizzOverrides.yolo` to swap out `exit` and the `lowkey` logger for everything that runs
+inside its callback. Clutch for testing code that calls `imded`, `ragequit` or `cya`:
+
+```dart
+RizzOverrides.yolo(
+  () => ragequit,
+  exit: (code) => yeet(Exception('tried to exit with $code')),
+  lowkey: Logger(level: Level.quiet),
+);
+```
+
+`Logger` and `Level` come from [Mason Logger][mason_logger].
 
 ---
 
