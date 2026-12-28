@@ -7,3 +7,6 @@ build/
 pubspec.lock
 .idea/
 coverage/
+
+# macOS Finder junk
+.DS_Store

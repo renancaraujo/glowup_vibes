@@ -1,3 +1,9 @@
+# 1.0.3
+
+- docs: fix the `letItCook` and `mock` examples in the README
+- docs: add `dis`, typedefs and `RizzOverrides` to the README
+- docs: fix the `busted` callback in the example and the `derp` doc comment
+
 # 1.0.2
 
 - feat: introduce async bangers — `getItDone` & `keepAtIt`, slangin' productivity

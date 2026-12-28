@@ -23,7 +23,7 @@ Future<void> vibeCheck() async {
 
   await holdup([wait, someCooking])
       .letItCook((value) => lowkey.drip('Letisgo'))
-      .busted(() {
+      .busted((_) {
     lowkey.cringe('yikes');
   });
 
